@@ -1,39 +1,91 @@
-/* Site de NoteFarm : thème Jade impérial, clair et sombre comme l'app. */
+/* Pages secondaires de notefarm.app (confidentialité, mentions légales, confirmation),
+   au style de la page d'accueil v2 : thème Jade impérial, clair et sombre. */
 @font-face { font-family: "Fraunces"; src: url("polices/Fraunces.ttf"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Albert Sans"; src: url("polices/AlbertSans.ttf"); font-weight: 100 900; font-display: swap; }
 
 :root {
-  --fond: #EEF2EE; --surface: #FAFBF9; --filet: #D3DDD6;
-  --encre: #17221E; --texte: #3E4A45; --attenue: #5D6B65;
-  --jade: #2F5D50; --jade-texte: #24493F; --laiton: #9A7A45; --sauge: #8FAF9F;
+  --fond: #EEF2EE; --surface: #F8FAF7; --filet: rgba(21, 32, 28, .12);
+  --encre: #15201C; --texte: #2B3833; --attenue: #56655F;
+  --jade: #2F5D50; --jade-doux: #DCE7E0; --laiton: #9A7A45; --laiton-texte: #7A5D2E; --sauge: #A9C6B8;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --fond: #0E1714; --surface: #16211D; --filet: #2C3A35;
-    --encre: #E3EBE6; --texte: #BCC8C2; --attenue: #9AAAA2;
-    --jade: #7FB8A4; --jade-texte: #A6D1C1; --laiton: #C9A66B; --sauge: #4E7A69;
+  :root:not([data-theme="light"]) {
+    --fond: #0E1714; --surface: #15211D; --filet: rgba(232, 239, 235, .12);
+    --encre: #E8EFEB; --texte: #C9D5D0; --attenue: #98AAA3;
+    --jade: #7FB8A4; --jade-doux: #1C3530; --laiton: #C9A66B; --laiton-texte: #D2B077; --sauge: #4C7366;
+    color-scheme: dark;
   }
+}
+:root[data-theme="dark"] {
+  --fond: #0E1714; --surface: #15211D; --filet: rgba(232, 239, 235, .12);
+  --encre: #E8EFEB; --texte: #C9D5D0; --attenue: #98AAA3;
+  --jade: #7FB8A4; --jade-doux: #1C3530; --laiton: #C9A66B; --laiton-texte: #D2B077; --sauge: #4C7366;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--fond); color: var(--texte);
-  font: 400 17px/1.65 "Albert Sans", system-ui, sans-serif;
+  font: 400 17px/1.7 "Albert Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-main { max-width: 720px; margin: 0 auto; padding: 56px 20px 80px; }
-h1, h2 { font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100; color: var(--encre); font-weight: 600; }
-h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 8px; }
-h2 { font-size: 1.35rem; margin: 40px 0 10px; }
-a { color: var(--jade-texte); }
-strong { color: var(--encre); }
-.date { color: var(--attenue); margin: 0 0 32px; }
-.filet { width: 36px; height: 1px; background: var(--laiton); margin: 16px 0; border: 0; }
-.bref { background: var(--surface); border: 1px solid var(--filet); border-radius: 18px; padding: 8px 24px; }
-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.95rem; }
-th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--filet); }
-th { color: var(--encre); font-weight: 600; }
-.accueil { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.accueil svg { width: 112px; height: 112px; }
-.devise { color: var(--attenue); letter-spacing: 0.06em; }
-.liens { margin-top: 32px; display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
-footer { margin-top: 56px; color: var(--attenue); font-size: 0.9rem; }
+::selection { background: var(--jade); color: var(--fond); }
+main { width: min(760px, 100% - 32px); margin: 0 auto; padding: 40px 0 96px; }
+a { color: var(--jade); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--jade); outline-offset: 3px; border-radius: 4px; }
+strong { color: var(--encre); font-weight: 600; }
+
+/* Le lien « NoteFarm » en tête de page devient la marque, avec le symbole. */
+main > p:first-child { margin: 0 0 64px; }
+main > p:first-child a {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--encre);
+  font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100; font-size: 21px; font-weight: 500;
+}
+main > p:first-child a::before {
+  content: ""; width: 24px; height: 27px; flex: none;
+  background: url("favicon.svg") center / contain no-repeat;
+}
+
+h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100; color: var(--encre); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.04; letter-spacing: -.025em; margin: 0 0 14px; }
+h2 { font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 52px 0 12px; }
+h3 { font-size: 20px; margin: 32px 0 8px; }
+p, li { max-width: 68ch; }
+ul, ol { padding-left: 22px; }
+li { margin: 6px 0; }
+li::marker { color: var(--laiton); }
+.date { color: var(--attenue); font-size: 15px; margin: 0 0 44px; display: flex; align-items: center; gap: 10px; }
+.date::before { content: ""; width: 22px; height: 1px; background: var(--laiton); }
+
+.bref { background: var(--surface); border-radius: 26px; padding: 8px 30px 18px; box-shadow: inset 0 0 0 1px var(--filet); }
+.bref h2 { margin-top: 26px; font-size: 22px; }
+
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; display: block; overflow-x: auto; }
+th, td { text-align: left; vertical-align: top; padding: 12px 10px; border-bottom: 1px solid var(--filet); }
+th { color: var(--encre); font-weight: 600; border-bottom-color: var(--laiton); }
+
+footer { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--filet); color: var(--attenue); font-size: 14.5px; }
+footer a { color: var(--attenue); }
+
+/* Page de confirmation d'inscription */
+.accueil { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 0; }
+.accueil svg { width: 104px; height: 116px; margin-bottom: 28px; }
+.accueil h1 { margin: 0; }
+.accueil p { color: var(--attenue); font-size: 18px; max-width: 460px; }
+.filet { width: 36px; height: 1px; background: var(--laiton); margin: 22px auto; border: 0; }
+.liens { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.liens a { padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; box-shadow: inset 0 0 0 1px var(--filet); color: var(--encre); transition: box-shadow .3s; }
+.liens a:first-child { background: var(--jade); color: var(--fond); box-shadow: none; }
+.liens a:hover { box-shadow: inset 0 0 0 1px var(--jade); }
+.devise { color: var(--attenue); letter-spacing: .06em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .accueil > * { animation: monte 1s cubic-bezier(.2, .7, .1, 1) both; }
+  .accueil > :nth-child(2) { animation-delay: .1s; }
+  .accueil > :nth-child(3) { animation-delay: .2s; }
+  .accueil > :nth-child(4) { animation-delay: .3s; }
+  .accueil > :nth-child(5) { animation-delay: .4s; }
+  @keyframes monte { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } }
+}
